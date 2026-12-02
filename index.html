@@ -13,10 +13,10 @@
   <meta name="theme-color" content="#ee4d2d" />
 
   <!-- Icons & Manifest -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-512.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
 
   <style>
     * {
@@ -77,17 +77,19 @@
     }
 
     .splash-logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.16);
+      width: 108px;
+      height: 108px;
+      border-radius: 24px;
+      overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-      font-weight: 800;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .splash-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .splash-title {
@@ -114,7 +116,7 @@
   <div class="safe-top"></div>
 
   <div id="splash" class="splash">
-    <div class="splash-logo">S</div>
+    <div class="splash-logo"><img src="./icon-512.png?v=2" alt="Shopee Affiliates" /></div>
     <div class="splash-title">ShopeeAff Studio</div>
     <div class="spinner"></div>
   </div>

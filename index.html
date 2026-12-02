@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ShopeeAff Studio</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShopeeAff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ee4d2d" />
+
+  <!-- Icons & Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #ee4d2d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .safe-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background: linear-gradient(135deg, #ee4d2d 0%, #ff6b35 100%);
+      z-index: 20;
+    }
+
+    .app-frame {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      width: 100%;
+      height: calc(100% - env(safe-area-inset-top, 0px));
+      border: none;
+      background: #f8fafc;
+      z-index: 10;
+    }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(145deg, #ee4d2d 0%, #ff7337 100%);
+      color: #ffffff;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 800;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .splash-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-top"></div>
+
+  <div id="splash" class="splash">
+    <div class="splash-logo">S</div>
+    <div class="splash-title">ShopeeAff Studio</div>
+    <div class="spinner"></div>
+  </div>
+
+  <iframe
+    id="appFrame"
+    class="app-frame"
+    src="https://script.google.com/macros/s/AKfycbyCz2rUzcY5TVL17ScTr2lRW7PZT-eVQ7CbM-1vGilSLIVtPH5SNXtHGt5lgNeziKUT/exec"
+    allow="clipboard-read; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    (function () {
+      var BASE_URL = "https://script.google.com/macros/s/AKfycbyCz2rUzcY5TVL17ScTr2lRW7PZT-eVQ7CbM-1vGilSLIVtPH5SNXtHGt5lgNeziKUT/exec";
+      var frame = document.getElementById("appFrame");
+      var splash = document.getElementById("splash");
+
+      // Support ?page=bio shortcut (e.g., /saff-app/?page=bio)
+      if (window.location.search) {
+        frame.src = BASE_URL + window.location.search;
+      }
+
+      function hideSplash() {
+        splash.classList.add("hidden");
+      }
+
+      frame.addEventListener("load", function () {
+        setTimeout(hideSplash, 250);
+      });
+
+      // Fallback in case load event fires slowly
+      setTimeout(hideSplash, 4500);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ShopeeAff" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#ee4d2d" />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- Icons & Manifest -->
   <link rel="manifest" href="./manifest.json?v=2" />
@@ -29,9 +29,10 @@
     html, body {
       width: 100%;
       height: 100%;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
       overflow: hidden;
-      background-color: #ee4d2d;
+      background-color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -49,8 +50,10 @@
       position: fixed;
       top: env(safe-area-inset-top, 0px);
       left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
-      height: calc(100% - env(safe-area-inset-top, 0px));
+      height: auto;
       border: none;
       background: #f8fafc;
       z-index: 10;
@@ -139,6 +142,22 @@
       if (window.location.search) {
         frame.src = BASE_URL + window.location.search;
       }
+
+      // On iPhone Home Screen standalone PWA, stretch iframe flush to physical bottom edge (eliminating the 34px bottom safe-area strip)
+      function fitStandaloneBottom() {
+        if (window.navigator.standalone && window.screen && window.screen.height) {
+          var isPortrait = window.innerHeight >= window.innerWidth;
+          var screenH = isPortrait ? Math.max(window.screen.height, window.screen.width) : Math.min(window.screen.height, window.screen.width);
+          var topPx = frame.getBoundingClientRect().top || 0;
+          if (screenH > window.innerHeight && screenH - window.innerHeight <= 100) {
+            frame.style.bottom = "auto";
+            frame.style.height = (screenH - topPx) + "px";
+          }
+        }
+      }
+      fitStandaloneBottom();
+      window.addEventListener("resize", fitStandaloneBottom);
+      window.addEventListener("orientationchange", function () { setTimeout(fitStandaloneBottom, 150); });
 
       function hideSplash() {
         splash.classList.add("hidden");
